@@ -3,88 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#02040a" />
+  <meta name="theme-color" content="#050916" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2302040a'/%3E%3Cpath d='M32 8l6 17 18 1-14 11 5 18-15-10-15 10 5-18L8 26l18-1z' fill='%23ffd56b'/%3E%3C/svg%3E" />
-  <title>星穹圣诞 · 3D 奢金声光视觉盛宴</title>
-  <link rel="stylesheet" href="./styles.css?v=20261218f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050916'/%3E%3Cpath d='M32 6L37 25L56 32L37 39L32 58L27 39L8 32L27 25Z' fill='%23f4d594'/%3E%3C/svg%3E" />
+  <title>星穹圣诞 · 2026 3D 流光圣诞树</title>
+  <link rel="stylesheet" href="./styles.css?v=20261218g" />
 </head>
-<body>
-  <!-- Full-bleed UnrealBloom 3D Luxury Christmas Cinema Stage -->
-  <div id="stage" aria-label="3D 奢金粒子圣诞视觉大秀"></div>
+<body data-theme="gold">
+  <!-- Full-bleed 3D Haute-Couture Stardust Christmas Stage -->
+  <div id="stage" aria-label="3D 流光粒子圣诞树互动场景"></div>
 
-  <!-- Hidden file picker for Polaroid memory gallery -->
+  <!-- Hidden file inputs (batch 12-month gallery + single Polaroid replacement) -->
   <input id="photoInput" type="file" accept="image/*" multiple hidden />
+  <input id="singlePhotoInput" type="file" accept="image/*" hidden />
 
-  <!-- Minimalist Full-Screen Tap-to-Ignite Premiere Veil (unlocks 100% synced audio + 3-2-1 countdown!) -->
+  <!-- Minimalist Full-Screen Premiere Tap-to-Ignite Veil (iOS Safari & Car Audio Unlock!) -->
   <div id="startVeil" class="start-veil" role="button" tabindex="0" aria-label="轻触屏幕开启 3-2-1 声光圣诞大秀">
     <div class="veil-inner">
-      <svg class="veil-star" viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
-        <path d="M32 4 L37.5 24.5 L58 32 L37.5 39.5 L32 60 L26.5 39.5 L6 32 L26.5 24.5 Z" fill="url(#gStar)" />
+      <svg class="veil-star" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+        <path d="M32 4 L36.5 25.5 L58 32 L36.5 38.5 L32 60 L27.5 38.5 L6 32 L27.5 25.5 Z" fill="url(#gStar)" />
         <defs>
           <linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff8de" />
-            <stop offset="100%" stop-color="#e9ae3e" />
+            <stop offset="0%" stop-color="#fffaf0" />
+            <stop offset="100%" stop-color="#e3be76" />
           </linearGradient>
         </defs>
       </svg>
       <h1 class="veil-title">星穹圣诞</h1>
+      <p class="veil-year">2026 · WINTER LUMIÈRE</p>
       <div class="veil-cta">
         <span class="veil-cta-dot" aria-hidden="true"></span>
-        <span>轻触屏幕 · 开启 3-2-1 声光大秀</span>
+        <span>轻触开启 3-2-1 声光大秀</span>
       </div>
-      <p class="veil-sub">建议调高音量 · 沉浸体验圣诞交响与满屏烟花</p>
+      <p class="veil-sub">建议调高音量 · 轻点树上拍立得可展开 2026 回忆</p>
     </div>
   </div>
 
-  <!-- Minimalist Auto-Fading Cinema HUD -->
+  <!-- Polaroid Focus Close-Up Overlay (supports tap-outside dismiss + left/right swipe!) -->
+  <div id="polaroidOverlay" class="polaroid-overlay" hidden aria-modal="true" role="dialog" aria-label="拍立得回忆特写">
+    <div class="polaroid-stage" id="polaroidStage">
+      <button id="btnPrevCard" class="card-nav card-prev" type="button" aria-label="上一张拍立得">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+
+      <figure class="polaroid-closeup" id="polaroidCardWrap">
+        <img id="polaroidPreviewImg" class="polaroid-img" alt="2026 拍立得回忆" />
+        <figcaption class="polaroid-meta">
+          <span id="polaroidDate" class="p-date">2026.01</span>
+          <span class="p-sep">·</span>
+          <span id="polaroidCaption" class="p-caption">新岁序开，星河长明</span>
+        </figcaption>
+      </figure>
+
+      <button id="btnNextCard" class="card-nav card-next" type="button" aria-label="下一张拍立得">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    </div>
+
+    <div class="polaroid-bar">
+      <span id="polaroidCounter" class="p-counter">1 / 12</span>
+      <button id="btnReplaceOne" class="p-action" type="button">替换本月照片</button>
+      <button id="btnCloseCard" class="p-action p-close" type="button">返回全景</button>
+    </div>
+    <p class="polaroid-tip">左右滑动切换月份 · 点击空白处退回全景</p>
+  </div>
+
+  <!-- Create My 2026 Christmas Tree Lightweight Sheet -->
+  <div id="makeBackdrop" class="sheet-backdrop" hidden>
+    <section class="make-sheet" role="dialog" aria-modal="true" aria-labelledby="makeTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="makeTitle" class="sheet-title">制作我的 2026 圣诞树</h2>
+        <button id="btnCloseMake" class="sheet-close" type="button" aria-label="关闭">✕</button>
+      </div>
+      <p class="sheet-desc">上传 1–12 张 2026 珍藏照片挂上树梢，选一款高定主题即可录屏收藏。</p>
+
+      <div class="sheet-block">
+        <div class="sheet-label-row">
+          <span class="sheet-label">2026 拍立得照片墙</span>
+          <span id="photoStatus" class="sheet-badge">默认 12 月份画册</span>
+        </div>
+        <button id="btnUploadPhotos" class="sheet-upload" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+          <span>选择相册照片（最多 12 张）</span>
+        </button>
+      </div>
+
+      <div class="sheet-block">
+        <span class="sheet-label">选择圣诞树氛围主题</span>
+        <div class="theme-grid" id="sheetThemeGrid">
+          <button class="theme-chip active" type="button" data-theme="gold">
+            <i class="swatch sw-gold"></i><span>香槟流金</span>
+          </button>
+          <button class="theme-chip" type="button" data-theme="pink">
+            <i class="swatch sw-pink"></i><span>芭蕾粉雪</span>
+          </button>
+          <button class="theme-chip" type="button" data-theme="ice">
+            <i class="swatch sw-ice"></i><span>极光冰蓝</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="btnStartMyShow" class="sheet-primary" type="button">开启我的 3-2-1 声光大秀</button>
+    </section>
+  </div>
+
+  <!-- Ultra-Minimalist Floating HUD (>=85% clean open sky on 390x844!) -->
   <div id="hud" class="hud idle" hidden>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <nav class="dock" aria-label="视觉大秀控制">
-      <div class="segmented" role="tablist" aria-label="粒子形态切换">
-        <button class="seg-item" role="tab" aria-selected="false" data-mode="tree">圣诞树</button>
-        <button class="seg-item" role="tab" aria-selected="false" data-mode="galaxy">漫天星河</button>
-        <button class="seg-item" role="tab" aria-selected="false" data-mode="heart">3D 爱心</button>
-        <button class="seg-item" role="tab" aria-selected="false" data-mode="text">星空祝福</button>
+    <!-- Floating Popover 1: Morph Formations + Replay/Auto -->
+    <div id="modePopover" class="popover" hidden role="menu" aria-label="切换形态">
+      <div class="pop-grid">
+        <button class="pop-item active" type="button" data-mode="tree">圣诞树</button>
+        <button class="pop-item" type="button" data-mode="galaxy">漫天星河</button>
+        <button class="pop-item" type="button" data-mode="heart">3D 爱心</button>
+        <button class="pop-item" type="button" data-mode="text">星空祝福</button>
       </div>
-
-      <div class="dock-tools">
-        <button id="btnReplay" class="tool-toggle tool-gold" type="button" title="重播 3-2-1 点火大秀">
-          <span>3-2-1 重播</span>
-        </button>
-
-        <button id="btnAutoShow" class="tool-toggle" type="button" aria-pressed="true" title="自动巡演视觉大秀">
-          <span>自动大秀</span>
-        </button>
-
-        <button id="btnTheme" class="tool-toggle" type="button" title="切换奢金 / 玫瑰粉钻 / 冰雪极光主题">
-          <span>黑金奢华</span>
-        </button>
-
-        <button id="btnFirework" class="tool-toggle" type="button" title="燃放满屏 3D 豪华礼花">
-          <span>烟花</span>
-        </button>
-
-        <button id="btnPhoto" class="tool-toggle" type="button" title="上传照片挂到 3D 拍立得星云">
-          <span>照片</span>
-        </button>
-
-        <button id="btnAudio" class="tool-toggle" type="button" aria-pressed="false" title="开关圣诞交响配乐">
-          <span>配乐</span>
-        </button>
-
-        <button id="btnFullscreen" class="tool-toggle tool-subtle" type="button" aria-pressed="false" title="全屏">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" />
-            <path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" />
-          </svg>
-        </button>
+      <div class="pop-divider"></div>
+      <div class="pop-row">
+        <button id="btnReplay" class="pop-link" type="button">重播 3-2-1</button>
+        <button id="btnAutoShow" class="pop-link active" type="button" aria-pressed="true">自动巡演 · 开</button>
       </div>
+    </div>
+
+    <!-- Floating Popover 2: 3 Luxury Themes + Cold-Sparkler Fireworks -->
+    <div id="themePopover" class="popover" hidden role="menu" aria-label="换主题与烟花">
+      <div class="pop-themes">
+        <button class="pop-theme active" type="button" data-theme="gold"><i class="swatch sw-gold"></i><span>香槟流金</span></button>
+        <button class="pop-theme" type="button" data-theme="pink"><i class="swatch sw-pink"></i><span>芭蕾粉雪</span></button>
+        <button class="pop-theme" type="button" data-theme="ice"><i class="swatch sw-ice"></i><span>极光冰蓝</span></button>
+      </div>
+      <div class="pop-divider"></div>
+      <button id="btnFirework" class="pop-fw-btn" type="button">✦ 燃放金色仙女棒烟花</button>
+    </div>
+
+    <!-- Bottom Minimalist 4-Item Floating Bar -->
+    <nav class="mini-dock" aria-label="轻量化场景控制">
+      <button id="btnModeMenu" class="icon-btn" type="button" aria-expanded="false" aria-label="切换形态" title="切换形态">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.8" />
+          <rect x="14" y="3" width="7" height="7" rx="1.8" />
+          <rect x="3" y="14" width="7" height="7" rx="1.8" />
+          <rect x="14" y="14" width="7" height="7" rx="1.8" />
+        </svg>
+      </button>
+
+      <button id="btnThemeMenu" class="icon-btn" type="button" aria-expanded="false" aria-label="换主题与烟花" title="换主题 / 放烟花">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" />
+        </svg>
+      </button>
+
+      <button id="btnAudio" class="icon-btn" type="button" aria-pressed="false" aria-label="配乐开关" title="配乐开关">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+      </button>
+
+      <button id="btnMakeTree" class="cta-pill" type="button">制作我的 2026 圣诞树</button>
     </nav>
   </div>
 
-  <script type="module" src="./dist/app.bundle.js?v=20261218f"></script>
+  <script type="module" src="./dist/app.bundle.js?v=20261218g"></script>
 </body>
 </html>
