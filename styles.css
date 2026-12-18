@@ -48,6 +48,103 @@ body {
   cursor: grabbing;
 }
 
+/* ---------------- Luxury Premiere Tap-to-Ignite Veil ---------------- */
+.start-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 48%, rgba(4, 8, 18, 0.16), rgba(2, 4, 10, 0.62) 78%);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.start-veil.gone {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.veil-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.veil-star {
+  filter: drop-shadow(0 0 22px rgba(255, 213, 107, 0.65));
+  animation: starFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes starFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.07); }
+}
+
+.veil-title {
+  font-size: clamp(2.6rem, 6.2vw, 4.1rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #fffdf6 0%, #ffe298 54%, #d99b2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 32px rgba(244, 201, 107, 0.28));
+}
+
+.veil-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 148, 0.56);
+  background: rgba(14, 18, 30, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #fff6dc;
+  font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 0 1px rgba(255, 224, 148, 0.14), 0 16px 46px rgba(0, 0, 0, 0.58), 0 0 36px rgba(244, 201, 107, 0.22);
+  animation: ctaPulse 2.4s ease-in-out infinite;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms;
+}
+
+.start-veil:hover .veil-cta {
+  background: rgba(255, 213, 107, 0.18);
+  transform: scale(1.03);
+}
+
+.start-veil:active .veil-cta {
+  transform: scale(0.97);
+}
+
+.veil-cta-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffe08a;
+  box-shadow: 0 0 14px #ffd56b;
+}
+
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255, 224, 148, 0.18), 0 16px 46px rgba(0, 0, 0, 0.58), 0 0 28px rgba(244, 201, 107, 0.20); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 224, 148, 0.08), 0 18px 50px rgba(0, 0, 0, 0.62), 0 0 46px rgba(244, 201, 107, 0.40); }
+}
+
+.veil-sub {
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  color: rgba(210, 220, 238, 0.72);
+}
+
 /* ---------------- Cinema HUD ---------------- */
 .hud {
   position: fixed;
