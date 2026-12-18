@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#050916" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data: https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050916'/%3E%3Cpath d='M32 6L37 25L56 32L37 39L32 58L27 39L8 32L27 25Z' fill='%23f4d594'/%3E%3C/svg%3E" />
   <title>星穹圣诞 · 2026 3D 流光圣诞树</title>
-  <link rel="stylesheet" href="./styles.css?v=20261218g" />
+  <link rel="stylesheet" href="./styles.css?v=20261218h" />
 </head>
 <body data-theme="gold">
-  <!-- Full-bleed 3D Haute-Couture Stardust Christmas Stage -->
-  <div id="stage" aria-label="3D 流光粒子圣诞树互动场景"></div>
+  <!-- Full-bleed 3D Haute-Couture Stardust Stage -->
+  <div id="stage" aria-label="3D 流光粒子互动场景"></div>
 
-  <!-- Hidden file inputs (batch 12-month gallery + single Polaroid replacement) -->
+  <!-- Hidden file inputs -->
   <input id="photoInput" type="file" accept="image/*" multiple hidden />
   <input id="singlePhotoInput" type="file" accept="image/*" hidden />
 
   <!-- Minimalist Full-Screen Premiere Tap-to-Ignite Veil (iOS Safari & Car Audio Unlock!) -->
-  <div id="startVeil" class="start-veil" role="button" tabindex="0" aria-label="轻触屏幕开启 3-2-1 声光圣诞大秀">
+  <div id="startVeil" class="start-veil" role="button" tabindex="0" aria-label="轻触屏幕开启 3-2-1 声光大秀">
     <div class="veil-inner">
       <svg class="veil-star" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
         <path d="M32 4 L36.5 25.5 L58 32 L36.5 38.5 L32 60 L27.5 38.5 L6 32 L27.5 25.5 Z" fill="url(#gStar)" />
@@ -30,17 +30,27 @@
           </linearGradient>
         </defs>
       </svg>
-      <h1 class="veil-title">星穹圣诞</h1>
-      <p class="veil-year">2026 · WINTER LUMIÈRE</p>
+      <h1 id="veilTitle" class="veil-title">星穹圣诞</h1>
+      <p id="veilSubtitle" class="veil-year">2026 · WINTER LUMIÈRE</p>
       <div class="veil-cta">
         <span class="veil-cta-dot" aria-hidden="true"></span>
-        <span>轻触开启 3-2-1 声光大秀</span>
+        <span id="veilCtaText">轻触开启 3-2-1 声光大秀</span>
       </div>
-      <p class="veil-sub">建议调高音量 · 轻点树上拍立得可展开 2026 回忆</p>
+      <p id="veilHint" class="veil-sub">建议调高音量 · 轻点树上拍立得可展开 2026 回忆</p>
     </div>
   </div>
 
-  <!-- Polaroid Focus Close-Up Overlay (supports tap-outside dismiss + left/right swipe!) -->
+  <!-- Non-Captured Recording Progress Pill (visible only to user during 15s capture, never inside video!) -->
+  <div id="recordHud" class="record-hud" hidden aria-live="polite">
+    <span class="rec-dot" aria-hidden="true"></span>
+    <span id="recStatusText">正在拍摄 15s 竖屏大片 · 15s</span>
+    <button id="btnCancelRec" class="rec-cancel" type="button">取消</button>
+  </div>
+
+  <!-- Pure Screen-Record Mode Notice (auto-hides in 2s so user screen recording stays 100% clean) -->
+  <div id="pureRecTip" class="pure-rec-tip" hidden>已隐藏全部界面 · 请使用手机自带录屏拍摄</div>
+
+  <!-- Polaroid Focus Close-Up Overlay -->
   <div id="polaroidOverlay" class="polaroid-overlay" hidden aria-modal="true" role="dialog" aria-label="拍立得回忆特写">
     <div class="polaroid-stage" id="polaroidStage">
       <button id="btnPrevCard" class="card-nav card-prev" type="button" aria-label="上一张拍立得">
@@ -61,15 +71,53 @@
       </button>
     </div>
 
-    <div class="polaroid-bar">
+    <div class="polaroid-bar" id="polaroidBar">
       <span id="polaroidCounter" class="p-counter">1 / 12</span>
       <button id="btnReplaceOne" class="p-action" type="button">替换本月照片</button>
       <button id="btnCloseCard" class="p-action p-close" type="button">返回全景</button>
     </div>
-    <p class="polaroid-tip">左右滑动切换月份 · 点击空白处退回全景</p>
+    <p class="polaroid-tip" id="polaroidTip">左右滑动切换月份 · 点击空白处退回全景</p>
   </div>
 
-  <!-- Create My 2026 Christmas Tree Lightweight Sheet -->
+  <!-- Hidden Stationery Letter Modal (triggered when clicking the glowing front Easter-Egg gift box!) -->
+  <div id="giftLetterBackdrop" class="modal-backdrop" hidden>
+    <article class="letter-card" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <div class="letter-emblem" aria-hidden="true">✦</div>
+      <h2 id="letterTitle" class="letter-title">2026 · 致你的冬夜来信</h2>
+      <div class="letter-rule" aria-hidden="true"></div>
+      <p id="letterBody" class="letter-body">愿这一年所有的奔赴与微光，都在此刻化作满树星尘。岁暮清欢，冬夜有光，愿你 2026 平安喜乐，万事胜意。</p>
+      <p id="letterSign" class="letter-sign">星穹圣诞 · 2026.12</p>
+      <button id="btnCloseLetter" class="letter-btn" type="button">收起信笺</button>
+    </article>
+  </div>
+
+  <!-- 15s Vertical Video Export Preview / Fallback Modal -->
+  <div id="videoBackdrop" class="modal-backdrop" hidden>
+    <section class="video-modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <div class="sheet-head">
+        <h2 id="videoModalTitle" class="sheet-title">15 秒竖屏大片已就绪</h2>
+        <button id="btnCloseVideo" class="sheet-close" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <!-- Ready state (supported browsers) -->
+      <div id="videoReadyBox" class="video-ready-box">
+        <video id="exportedVideoEl" class="video-preview" controls playsinline loop></video>
+        <p id="videoMetaText" class="video-meta">9:16 竖屏高清 · 含圣诞交响与烟花原声</p>
+        <div class="video-actions">
+          <a id="btnDownloadVideo" class="sheet-primary video-dl-btn" download="starlight-2026-15s.webm">保存视频发抖音 / 朋友圈</a>
+          <button id="btnRecordAgain" class="sheet-ghost" type="button">重新拍摄</button>
+        </div>
+      </div>
+
+      <!-- Graceful Degradation state (iOS WeChat / unsupported WebViews) -->
+      <div id="videoFallbackBox" class="video-fallback-box" hidden>
+        <p class="fallback-desc">当前浏览器暂不支持网页直出视频。<br /><strong>点击下方按钮自动隐藏全部 UI</strong>，配合手机自带录屏即可拍出 15 秒无遮挡纯净大片（3-2-1 点火 → 环绕烟花 → 拍立得特写 → 星空祝福定格）。</p>
+        <button id="btnStartPureRec" class="sheet-primary" type="button">隐藏按钮 · 开启 15 秒纯净录屏模式</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Create My 2026 Tree / 2027 Fireworks Customize Sheet -->
   <div id="makeBackdrop" class="sheet-backdrop" hidden>
     <section class="make-sheet" role="dialog" aria-modal="true" aria-labelledby="makeTitle">
       <div class="sheet-handle" aria-hidden="true"></div>
@@ -77,7 +125,7 @@
         <h2 id="makeTitle" class="sheet-title">制作我的 2026 圣诞树</h2>
         <button id="btnCloseMake" class="sheet-close" type="button" aria-label="关闭">✕</button>
       </div>
-      <p class="sheet-desc">上传 1–12 张 2026 珍藏照片挂上树梢，选一款高定主题即可录屏收藏。</p>
+      <p id="makeDesc" class="sheet-desc">上传 1–12 张 2026 珍藏照片、定制专属星空祝福，一键导出 15 秒竖屏大片或分享好友。</p>
 
       <div class="sheet-block">
         <div class="sheet-label-row">
@@ -95,7 +143,12 @@
       </div>
 
       <div class="sheet-block">
-        <span class="sheet-label">选择圣诞树氛围主题</span>
+        <label for="blessingInput" class="sheet-label">星空粒子祝福语（选填）</label>
+        <input id="blessingInput" class="sheet-input" type="text" maxlength="16" autocomplete="off" placeholder="默认：Merry Christmas（可输入 2–12 字）" />
+      </div>
+
+      <div class="sheet-block">
+        <span class="sheet-label">选择氛围主题</span>
         <div class="theme-grid" id="sheetThemeGrid">
           <button class="theme-chip active" type="button" data-theme="gold">
             <i class="swatch sw-gold"></i><span>香槟流金</span>
@@ -109,13 +162,23 @@
         </div>
       </div>
 
-      <button id="btnStartMyShow" class="sheet-primary" type="button">开启我的 3-2-1 声光大秀</button>
+      <button id="btnSheetExportVideo" class="sheet-primary" type="button">✦ 生成 15 秒竖屏大片（可发抖音）</button>
+      <div class="sheet-sub-actions">
+        <button id="btnStartMyShow" class="sheet-ghost" type="button">预览 3-2-1 大秀</button>
+        <button id="btnCopyShare" class="sheet-ghost" type="button">复制专属分享链接</button>
+      </div>
     </section>
   </div>
 
   <!-- Ultra-Minimalist Floating HUD (>=85% clean open sky on 390x844!) -->
   <div id="hud" class="hud idle" hidden>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Whisper-light top-right quick export pill (fades cleanly with HUD on idle) -->
+    <button id="btnQuickExport" class="top-export-pill" type="button" title="一键生成 15 秒 9:16 竖屏纪念视频">
+      <span class="export-dot" aria-hidden="true"></span>
+      <span>15s 大片</span>
+    </button>
 
     <!-- Floating Popover 1: Morph Formations + Replay/Auto -->
     <div id="modePopover" class="popover" hidden role="menu" aria-label="切换形态">
@@ -172,6 +235,6 @@
     </nav>
   </div>
 
-  <script type="module" src="./dist/app.bundle.js?v=20261218g"></script>
+  <script type="module" src="./dist/app.bundle.js?v=20261218h"></script>
 </body>
 </html>
